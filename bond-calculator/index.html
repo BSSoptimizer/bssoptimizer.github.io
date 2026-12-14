@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bee Swarm Simulator Bond Calculator – Treat Cost</title>
+<meta name="description" content="Free Bee Swarm Simulator bond calculator: find how many treats your bees need to reach a level and how much honey they cost."><link rel="canonical" href="https://bssoptimizer.github.io/bond-calculator/"><link rel="icon" type="image/png" href="/logo.png"><meta property="og:title" content="Bee Swarm Simulator Bond Calculator – Treat Cost"><meta property="og:description" content="Free Bee Swarm Simulator bond calculator: find how many treats your bees need to reach a level and how much honey they cost."><meta property="og:type" content="website"><meta property="og:url" content="https://bssoptimizer.github.io/bond-calculator/"><meta property="og:site_name" content="BSS Optimizer"><meta property="og:image" content="https://bssoptimizer.github.io/logo.png"><meta name="twitter:card" content="summary"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0EQ60MCZPB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0EQ60MCZPB");</script>
+<style>
+:root{--bg:#0a0e1a;--panel:#0f1525;--panel2:#151d35;--line:rgba(74,158,255,0.2);--text:#e8edf8;--muted:#7a8ab0;--accent:#4a9eff;--ink:#fff;--bad:#ff4d6d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;font-size:16px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(74,158,255,0.06) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(56,217,192,0.04) 0%,transparent 50%);pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.1;margin:0 0 12px;background:linear-gradient(135deg,#e8edf8 0%,#4a9eff 50%,#38d9c0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-size:1.1rem;margin:28px 0 4px}
+.sub,.hint,.rg,footer{color:var(--muted)}
+.sub{margin:0}
+.hint{margin:0 0 12px;font-size:.92rem}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.stats{display:grid;gap:10px;grid-template-columns:1fr}
+button{font:inherit;color:inherit}
+.toggle{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pass{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
+.pass[aria-pressed=true],.stat.on{border-color:var(--accent);background:var(--panel2)}
+.pass[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat.on{box-shadow:inset 3px 0 0 var(--accent)}
+.stat.off .toggle,.pass:disabled{cursor:not-allowed;opacity:.5}
+.nm{font-weight:600}
+.rg{font-size:.85rem;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ctl input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.ctl input:disabled{opacity:.35}
+.num{width:5.2rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+.unit{color:var(--muted);font-size:.9rem}
+.lock{display:flex;justify-content:space-between;margin-bottom:10px;border-style:dashed}
+.lock span:last-child{color:var(--accent);font-weight:600}
+.primary,.ghost{border-radius:8px;padding:12px 20px;font-weight:600;cursor:pointer;border:1px solid var(--accent)}
+.primary{background:var(--accent);color:var(--ink);margin-top:20px}
+.primary:disabled{background:var(--panel);color:var(--muted);border-color:var(--line);cursor:not-allowed}
+.ghost{background:none;color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.actions .primary{margin-top:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.result header{margin-bottom:44px}
+.stat:not(.on) .ctl input:not(:disabled){opacity:.7}
+.label{font-size:1.5rem;font-weight:700;margin:0 0 20px}
+.tiles{display:grid;gap:10px;grid-template-columns:1fr}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .k{color:var(--muted);font-size:.9rem}
+.tile .v{font-size:2rem;font-weight:700;line-height:1.2}
+.tile.big{border-color:var(--accent);background:var(--panel2)}
+.warn{border-color:var(--bad)}
+.warn p{margin:6px 0 0}
+footer{margin-top:36px;font-size:.82rem}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(3,1fr)}}
+nav.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;max-width:960px;margin:0 auto;padding:14px 20px;border-bottom:1px solid var(--line);position:relative;z-index:1}
+nav.top a{color:#fff;text-decoration:none}
+nav.top .brand{font-weight:700;display:inline-flex;align-items:center;gap:8px}
+nav.top .brand img{border-radius:6px}
+nav.top a:hover{text-decoration:underline}
+nav.top .here{color:var(--muted)}
+section.info{margin-top:44px;padding-top:8px;border-top:1px solid var(--line)}
+section.info h2{margin-top:24px}
+section.info p,section.info li{color:var(--muted)}
+section.info a{color:#fff;text-decoration:underline}
+footer.site{text-align:center;margin-top:44px;padding:20px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;position:relative;z-index:1}
+footer.site p{margin:4px 0;color:var(--muted)}
+footer.site a{color:#fff;text-decoration:underline}
+header{text-align:center;padding:20px 0 8px}
+.header-badge{display:inline-block;background:rgba(74,158,255,.12);border:1px solid rgba(74,158,255,.35);color:#4a9eff;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:16px}
+.sub{max-width:520px;margin:0 auto}
+.card,.tile{border-radius:16px}
+.num{font-family:'Space Mono',monospace;font-size:14px}
+.primary{background:linear-gradient(135deg,#2d7dd6,#4a9eff);color:#fff;border:0;box-shadow:0 4px 16px rgba(74,158,255,.25)}
+.primary:disabled{background:var(--panel);color:var(--muted);border:1px solid var(--line);box-shadow:none}
+.ghost{border-color:rgba(74,158,255,.35)}
+nav.top{max-width:760px;padding-left:16px;padding-right:16px}
+
+.field{margin-bottom:14px}.field:last-child{margin-bottom:0}
+.field label{display:block;font-weight:600;margin-bottom:4px}
+.field .hint{margin:4px 0 0}
+.txt{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-family:'Space Mono',monospace;font-size:14px}
+.modes{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.modes .pass{text-align:center;font-weight:600}
+.items{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.item.sel{border-color:var(--accent);background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+.item .pick{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;background:none;border:0;padding:12px 14px;cursor:pointer;text-align:left}
+.item .cost{color:var(--accent);font-weight:600;white-space:nowrap}
+.item .step{display:none;align-items:center;gap:8px;padding:0 14px 12px}
+.item.sel.multi .step{display:flex}
+.step button{width:38px;height:38px;flex:none;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:1.2rem;cursor:pointer}
+.step .num{flex:1;min-width:0;width:auto;text-align:center;padding:8px 4px}
+.msg{color:var(--bad);margin:14px 0 0;min-height:1.4em}
+.tile.big{grid-column:1/-1}
+.tile .v{word-break:break-word}
+.tile .n{color:var(--muted);font-size:.85rem;margin-top:2px}
+.tiles .tile .v{font-size:1.6rem}
+.tile.big .v{font-size:2.2rem}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+[hidden]{display:none!important}
+.row{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;align-items:end;margin-bottom:10px}
+.row label{font-size:.85rem;color:var(--muted)}.row .num{width:100%}
+.check{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+section.info a{color:#fff}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927687341158144"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/"><img src="/logo.png" alt="" width="24" height="24">BSS Optimizer</a></nav>
+<main>
+<header><div class="header-badge">🐝 Bee Swarm Simulator</div><h1>Bond Calculator</h1><p class="sub">Find how many treats your bees need and what they cost.</p></header>
+<section id="inputScreen">
+<h2>Your bees</h2>
+<div class="modes"><button type="button" class="pass" id="tS" aria-pressed="true">Simple</button> <button type="button" class="pass" id="tA" aria-pressed="false">Advanced</button></div>
+<div id="simple">
+<p class="hint">Use this when the bees you want to level are all the same level, or to price a single bee. Set where they are now, where you want them, and how many there are.</p>
+<div class="card">
+<label for="from">Current level: <b id="fromV"></b></label><div class="ctl"><input type="range" id="from" min="1" max="24" value="10"></div>
+<label for="to">Desired level: <b id="toV"></b></label><div class="ctl"><input type="range" id="to" min="2" max="25" value="12"></div>
+<label for="count">Number of bees: <b id="countV"></b></label><div class="ctl"><input type="range" id="count" min="1" max="50" value="50"></div>
+</div></div>
+<div id="advanced" hidden>
+<p class="hint">Use this for a mixed hive. Add a group for each set of bees that share a current and desired level, up to 50 bees in total. Your results show the cost of every group, so you can see which one is expensive.</p>
+<div class="card"><div id="groups"></div><button type="button" class="ghost" id="add">Add group</button> <span class="hint" id="total"></span></div>
+</div>
+<h2>Bonuses</h2>
+<div class="card"><label class="check"><input type="checkbox" id="puppy"> Gifted Puppy Bee (+20% bond from treats)</label>
+<label for="other">Other bond from treats (%)</label> <input class="num" type="number" id="other" min="0" max="500" value="0">
+<p class="hint">For example, the bonus on your Moon Amulet. Do not include Puppy Bee here.</p></div>
+<p class="msg" id="err" role="alert"></p>
+<button type="button" class="primary" id="go">Calculate</button>
+</section>
+<section id="resultScreen" hidden><div id="out" tabindex="-1"></div><div class="actions"><button type="button" class="ghost" id="edit">Edit my data</button></div></section>
+<section class="info">
+<h2>How bond works</h2>
+<p>Every bee in your hive has a bond with you, and bond is what levels it up. Bees earn it slowly by collecting pollen and fighting mobs, and you can add it instantly by feeding treats. Each level above 1 adds 10% to a bee’s honey production and pollen gathering, plus 5% energy and 3% movespeed. Level 25 is the highest.</p>
+<p>A bee’s rarity makes no difference to the bond it needs, so a Common and a Mythic bee cost the same to level.</p>
+<h2>How the calculator works</h2>
+<p>It assumes you feed basic Treats bought for 10,000 honey, each worth 10 bond. Bonuses from a gifted Puppy Bee and other sources are added together and raise the bond per treat. With both a gifted Puppy Bee and a 10% bonus, one treat gives 13 bond instead of 10.</p>
+<p>The calculator takes the bond needed between your two levels, divides it by the bond per treat, rounds up to a whole treat for each bee, then multiplies by the number of bees. It assumes each bee has only just reached its current level. If yours are partway to the next level, you will need slightly fewer treats.</p>
+<h2>Worked example</h2>
+<p>Taking one bee from level 10 to 12 needs 3,200,000 bond, which is 320,000 treats or 3.2B honey. For 50 bees that is 160B honey. With a gifted Puppy Bee the same upgrade costs about 133.3B.</p>
+<h2>Which bees should you level first?</h2>
+<p>Each level adds the same percentage boost, but costs more honey than the one before. For two bees of the same kind, feeding the lower one usually gets you more for your honey. The jumps are not even: level 14 to 15 costs eight times as much as 13 to 14, and level 20 to 21 costs over thirty times as much as 19 to 20. Those are natural places to stop and spend on gear or other bees first.</p>
+<p>Treats are not your only source of bond. A bee’s favorite treat gives double, so free fruit from fields and quests is worth saving for the right bees.</p>
+<h2>Treat cost for each level</h2>
+<p>Costs are per bee, except the last column, which is the total to take 50 bees from level 1 with no bonuses.</p>
+<div class="wide"><table><tr><th>Levels</th><th>Treats</th><th>Honey</th><th>With gifted Puppy Bee</th><th>50 bees from level 1</th></tr><tr><td>1 to 2</td><td>1</td><td>10K</td><td>10K</td><td>500K</td></tr><tr><td>2 to 3</td><td>4</td><td>40K</td><td>40K</td><td>2.5M</td></tr><tr><td>3 to 4</td><td>20</td><td>200K</td><td>170K</td><td>12.5M</td></tr><tr><td>4 to 5</td><td>75</td><td>750K</td><td>630K</td><td>50M</td></tr><tr><td>5 to 6</td><td>400</td><td>4M</td><td>3.34M</td><td>250M</td></tr><tr><td>6 to 7</td><td>1.5K</td><td>15M</td><td>12.5M</td><td>1B</td></tr><tr><td>7 to 8</td><td>6K</td><td>60M</td><td>50M</td><td>4B</td></tr><tr><td>8 to 9</td><td>27K</td><td>270M</td><td>225M</td><td>17.5B</td></tr><tr><td>9 to 10</td><td>45K</td><td>450M</td><td>375M</td><td>40B</td></tr><tr><td>10 to 11</td><td>120K</td><td>1.2B</td><td>1B</td><td>100B</td></tr><tr><td>11 to 12</td><td>200K</td><td>2B</td><td>1.667B</td><td>200B</td></tr><tr><td>12 to 13</td><td>400K</td><td>4B</td><td>3.333B</td><td>400B</td></tr><tr><td>13 to 14</td><td>700K</td><td>7B</td><td>5.833B</td><td>750B</td></tr><tr><td>14 to 15</td><td>1.5M</td><td>15B</td><td>12.5B</td><td>1.5T</td></tr><tr><td>15 to 16</td><td>12M</td><td>120B</td><td>100B</td><td>7.5T</td></tr><tr><td>16 to 17</td><td>45M</td><td>450B</td><td>375B</td><td>30T</td></tr><tr><td>17 to 18</td><td>190M</td><td>1.9T</td><td>1.583T</td><td>125T</td></tr><tr><td>18 to 19</td><td>750M</td><td>7.5T</td><td>6.25T</td><td>500T</td></tr><tr><td>19 to 20</td><td>1.5B</td><td>15T</td><td>12.5T</td><td>1.25Qd</td></tr><tr><td>20 to 21</td><td>47.5B</td><td>475T</td><td>395.8T</td><td>25Qd</td></tr><tr><td>21 to 22</td><td>450B</td><td>4.5Qd</td><td>3.75Qd</td><td>250Qd</td></tr><tr><td>22 to 23</td><td>9.5T</td><td>95Qd</td><td>79.17Qd</td><td>5Qn</td></tr><tr><td>23 to 24</td><td>500T</td><td>5Qn</td><td>4.167Qn</td><td>255Qn</td></tr><tr><td>24 to 25</td><td>9.5Qd</td><td>95Qn</td><td>79.17Qn</td><td>5.005Sx</td></tr></table></div>
+<p>Level data comes from the community wiki and may change if the game is updated. See also the <a href="/ticket-calculator/">Ticket Calculator</a> and <a href="/blue-hive-optimizer/">Blue Hive Optimizer</a>.</p>
+</section>
+</main>
+<footer class="site"><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p><p>Unofficial fan site. Not affiliated with Onett or Roblox.</p></footer>
+<script>
+const T=[0, 10, 50, 250, 1000, 5000, 20000, 80000, 350000, 800000, 2000000, 4000000, 8000000, 15000000, 30000000, 150000000, 600000000, 2500000000, 10000000000, 25000000000, 500000000000, 5000000000000, 100000000000000, 5100000000000000, 100100000000000000],$=i=>document.getElementById(i);
+const fmt=n=>{const s=['','K','M','B','T','Qd','Qn','Sx'];let i=0;while(n>=1000&&i<7){n/=1000;i++}return +n.toFixed(2)+s[i]};
+let adv=false;
+function sync(e){if(+$('from').value>=+$('to').value){if(e&&e.target.id==='to')$('from').value=+$('to').value-1;else $('to').value=+$('from').value+1}for(const k of['from','to','count'])$(k+'V').textContent=$(k).value}
+for(const k of['from','to','count'])$(k).oninput=sync;sync();
+function tab(a){adv=a;$('simple').hidden=a;$('advanced').hidden=!a;$('tS').setAttribute('aria-pressed',!a);$('tA').setAttribute('aria-pressed',a);$('err').textContent=''}
+$('tS').onclick=()=>tab(false);$('tA').onclick=()=>tab(true);
+const rows=()=>[...$('groups').children].map(r=>[...r.querySelectorAll('input')].map(i=>Number(i.value)));
+function tally(){const n=rows().reduce((a,r)=>a+r[2],0);$('total').textContent=n+' of 50 bees';$('add').disabled=n>=50}
+function add(){const left=50-rows().reduce((a,r)=>a+r[2],0);if(left<1)return;const d=document.createElement('div');d.className='row';
+d.innerHTML=[['Current level',1,24,10],['Desired level',2,25,12],['Bees',1,50,Math.min(10,left)]].map(x=>`<label>${x[0]}<input class="num" type="number" min="${x[1]}" max="${x[2]}" value="${x[3]}"></label>`).join('')+'<button type="button" class="ghost" aria-label="Remove group">✕</button>';
+d.querySelector('button').onclick=()=>{d.remove();tally()};$('groups').append(d);tally()}
+$('add').onclick=add;$('groups').oninput=tally;add();
+function show(r){$('inputScreen').hidden=r;$('resultScreen').hidden=!r;scrollTo(0,0)}
+$('go').onclick=()=>{const g=adv?rows():[[+$('from').value,+$('to').value,+$('count').value]],o=Number($('other').value);let e='';
+if(!g.length)e='Add at least one group.';
+else if(g.some(([a,b,n])=>![a,b,n].every(Number.isInteger)||a<1||b>25||a>=b||n<1))e='Each group needs whole numbers, levels from 1 to 25, a desired level above the current one and at least 1 bee.';
+else if(g.reduce((s,r)=>s+r[2],0)>50)e='A hive holds up to 50 bees. Lower a group size.';
+else if(!(o>=0&&o<=500))e='Other bonus must be between 0 and 500.';
+$('err').textContent=e;if(e)return;
+const per=100+($('puppy').checked?20:0)+o,res=g.map(([a,b,n])=>({a,b,n,t:Math.ceil((T[b-1]-T[a-1])*10/per-1e-9)*n})),all=res.reduce((s,r)=>s+r.t,0);
+const tile=(k,v,s)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="k">${s}</div>`:''}</div>`;
+$('out').innerHTML='<div class="tiles">'+tile('Honey cost',fmt(all*10000))+tile('Treats needed',fmt(all),Math.round(all).toLocaleString('en-US'))+'</div>'+(adv?'<h2>By group</h2><div class="tiles">'+res.map(r=>tile(`${r.n} bees, level ${r.a} to ${r.b}`,fmt(r.t*10000),fmt(r.t)+' treats')).join('')+'</div>':'');
+show(true);$('out').focus();if(window.gtag)gtag('event','tool_complete',{tool_name:'bond_calculator'})};
+$('edit').onclick=()=>show(false);
+</script>
+</body>
+</html>
