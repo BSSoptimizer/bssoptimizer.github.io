@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bee Swarm Simulator Odds Calculator – Royal Jelly and Mutation Chances</title>
+<meta name="description" content="Free Bee Swarm Simulator odds calculator: find your exact chance of getting a bee, gifted bee or mutation from the items you have."><link rel="canonical" href="https://bssoptimizer.github.io/odds-calculator/"><link rel="icon" type="image/png" href="/logo.png"><meta property="og:title" content="Bee Swarm Simulator Odds Calculator – Royal Jelly and Mutation Chances"><meta property="og:description" content="Free Bee Swarm Simulator odds calculator: find your exact chance of getting a bee, gifted bee or mutation from the items you have."><meta property="og:type" content="website"><meta property="og:url" content="https://bssoptimizer.github.io/odds-calculator/"><meta property="og:site_name" content="BSS Optimizer"><meta property="og:image" content="https://bssoptimizer.github.io/logo.png"><meta name="twitter:card" content="summary"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0EQ60MCZPB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0EQ60MCZPB");</script>
+<style>
+:root{--bg:#0a0e1a;--panel:#0f1525;--panel2:#151d35;--line:rgba(74,158,255,0.2);--text:#e8edf8;--muted:#7a8ab0;--accent:#4a9eff;--ink:#fff;--bad:#ff4d6d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;font-size:16px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(74,158,255,0.06) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(56,217,192,0.04) 0%,transparent 50%);pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.1;margin:0 0 12px;background:linear-gradient(135deg,#e8edf8 0%,#4a9eff 50%,#38d9c0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-size:1.1rem;margin:28px 0 4px}
+.sub,.hint,.rg,footer{color:var(--muted)}
+.sub{margin:0}
+.hint{margin:0 0 12px;font-size:.92rem}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.stats{display:grid;gap:10px;grid-template-columns:1fr}
+button{font:inherit;color:inherit}
+.toggle{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pass{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
+.pass[aria-pressed=true],.stat.on{border-color:var(--accent);background:var(--panel2)}
+.pass[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat.on{box-shadow:inset 3px 0 0 var(--accent)}
+.stat.off .toggle,.pass:disabled{cursor:not-allowed;opacity:.5}
+.nm{font-weight:600}
+.rg{font-size:.85rem;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ctl input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.ctl input:disabled{opacity:.35}
+.num{width:5.2rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+.unit{color:var(--muted);font-size:.9rem}
+.lock{display:flex;justify-content:space-between;margin-bottom:10px;border-style:dashed}
+.lock span:last-child{color:var(--accent);font-weight:600}
+.primary,.ghost{border-radius:8px;padding:12px 20px;font-weight:600;cursor:pointer;border:1px solid var(--accent)}
+.primary{background:var(--accent);color:var(--ink);margin-top:20px}
+.primary:disabled{background:var(--panel);color:var(--muted);border-color:var(--line);cursor:not-allowed}
+.ghost{background:none;color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.actions .primary{margin-top:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.result header{margin-bottom:44px}
+.stat:not(.on) .ctl input:not(:disabled){opacity:.7}
+.label{font-size:1.5rem;font-weight:700;margin:0 0 20px}
+.tiles{display:grid;gap:10px;grid-template-columns:1fr}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .k{color:var(--muted);font-size:.9rem}
+.tile .v{font-size:2rem;font-weight:700;line-height:1.2}
+.tile.big{border-color:var(--accent);background:var(--panel2)}
+.warn{border-color:var(--bad)}
+.warn p{margin:6px 0 0}
+footer{margin-top:36px;font-size:.82rem}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(3,1fr)}}
+nav.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;max-width:960px;margin:0 auto;padding:14px 20px;border-bottom:1px solid var(--line);position:relative;z-index:1}
+nav.top a{color:#fff;text-decoration:none}
+nav.top .brand{font-weight:700;display:inline-flex;align-items:center;gap:8px}
+nav.top .brand img{border-radius:6px}
+nav.top a:hover{text-decoration:underline}
+nav.top .here{color:var(--muted)}
+section.info{margin-top:44px;padding-top:8px;border-top:1px solid var(--line)}
+section.info h2{margin-top:24px}
+section.info p,section.info li{color:var(--muted)}
+section.info a{color:#fff;text-decoration:underline}
+footer.site{text-align:center;margin-top:44px;padding:20px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;position:relative;z-index:1}
+footer.site p{margin:4px 0;color:var(--muted)}
+footer.site a{color:#fff;text-decoration:underline}
+header{text-align:center;padding:20px 0 8px}
+.header-badge{display:inline-block;background:rgba(74,158,255,.12);border:1px solid rgba(74,158,255,.35);color:#4a9eff;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:16px}
+.sub{max-width:520px;margin:0 auto}
+.card,.tile{border-radius:16px}
+.num{font-family:'Space Mono',monospace;font-size:14px}
+.primary{background:linear-gradient(135deg,#2d7dd6,#4a9eff);color:#fff;border:0;box-shadow:0 4px 16px rgba(74,158,255,.25)}
+.primary:disabled{background:var(--panel);color:var(--muted);border:1px solid var(--line);box-shadow:none}
+.ghost{border-color:rgba(74,158,255,.35)}
+nav.top{max-width:760px;padding-left:16px;padding-right:16px}
+
+.field{margin-bottom:14px}.field:last-child{margin-bottom:0}
+.field label{display:block;font-weight:600;margin-bottom:4px}
+.field .hint{margin:4px 0 0}
+.txt{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-family:'Space Mono',monospace;font-size:14px}
+.modes{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.modes .pass{text-align:center;font-weight:600}
+.items{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.item.sel{border-color:var(--accent);background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+.item .pick{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;background:none;border:0;padding:12px 14px;cursor:pointer;text-align:left}
+.item .cost{color:var(--accent);font-weight:600;white-space:nowrap}
+.item .step{display:none;align-items:center;gap:8px;padding:0 14px 12px}
+.item.sel.multi .step{display:flex}
+.step button{width:38px;height:38px;flex:none;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:1.2rem;cursor:pointer}
+.step .num{flex:1;min-width:0;width:auto;text-align:center;padding:8px 4px}
+.msg{color:var(--bad);margin:14px 0 0;min-height:1.4em}
+.tile.big{grid-column:1/-1}
+.tile .v{word-break:break-word}
+.tile .n{color:var(--muted);font-size:.85rem;margin-top:2px}
+.tiles .tile .v{font-size:1.6rem}
+.tile.big .v{font-size:2.2rem}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+[hidden]{display:none!important}
+.row{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;align-items:end;margin-bottom:10px}
+.row label{font-size:.85rem;color:var(--muted)}.row .num{width:100%}
+.check{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+section.info a{color:#fff}
+.sel{width:100%;min-height:50px;padding:10px 14px;font-size:1rem;font-family:inherit;border-radius:12px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(74,158,255,.4)}.sel:focus{outline:2px solid #4a9eff}.sel::placeholder{color:rgba(255,255,255,.4)}select.sel option,select.sel optgroup{background:#0c1220;color:#fff}
+.brow{display:flex;gap:8px;margin-bottom:10px}.brow .x{flex:none;width:50px}.tg{margin-top:14px}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;margin:6px 20px 6px 0}.sw input{appearance:none;-webkit-appearance:none;width:44px;height:24px;border-radius:12px;background:rgba(255,255,255,.2);position:relative;transition:.2s;margin:0;flex:none;cursor:pointer}.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked{background:#4a9eff}.sw input:checked::after{left:23px}.sw input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative}.chip input{position:absolute;opacity:0;pointer-events:none}.chip span{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:var(--c);font-weight:600;cursor:pointer;transition:.15s}.chip:hover span{border-color:var(--c)}.chip:has(input:checked) span{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c);box-shadow:0 0 0 1px var(--c)}.chip input:focus-visible+span{outline:2px solid #fff}
+.seg{display:flex;gap:8px;margin-bottom:14px}.sent{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:1.15rem}.sent .sel{width:min(220px,100%)}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927687341158144"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/"><img src="/logo.png" alt="" width="24" height="24">BSS Optimizer</a></nav>
+<main>
+<header><div class="header-badge">🐝 Bee Swarm Simulator</div><h1>Odds Calculator</h1><p class="sub">Your exact chance of landing a bee, a gifted bee or a mutation with the items you have.</p></header>
+<section id="inputScreen">
+<h2>What are you rolling for?</h2>
+<div class="modes"><button type="button" class="pass" data-m="rj" aria-pressed="true">Royal Jelly</button> <button type="button" class="pass" data-m="mut" aria-pressed="false">Mutation</button> <button type="button" class="pass" data-m="gift" aria-pressed="false">Gifted bee</button> <button type="button" class="pass" data-m="cus" aria-pressed="false">Custom</button></div>
+<p class="hint" id="desc"></p>
+<div class="card" id="p_rj"><label>Bees you are rolling for</label><p class="hint">Add every bee you would be happy with. You are rolling until you get any one of them.</p><div id="bees"></div><button type="button" class="ghost" id="addbee">+ Add another bee</button>
+<div class="tg"><label class="sw"><input type="checkbox" id="gf"><span>Gifted</span></label><label class="sw"><input type="checkbox" id="mu"><span>Mutated</span></label><label class="sw" id="radw" hidden><input type="checkbox" id="rad"><span>Radioactive</span></label></div></div>
+<div class="card" id="p_mut" hidden><label for="src">Item you are using</label><select id="src" class="sel"><option value="0.001">Bitterberry on a normal bee (1 in 1,000)</option><option value="0.01" selected>Bitterberry on a radioactive bee (1 in 100)</option><option value="0.0002">Royal or Star Jelly on a normal bee (1 in 5,000)</option><option value="0.01">Royal or Star Jelly on a radioactive bee (1 in 100)</option><option value="0.00004">Fruit on a radioactive bee (1 in 25,000)</option><option value="1">Atomic Treat (guaranteed)</option></select></div>
+<div class="card" id="p_gift" hidden><label for="gsrc">Item you are feeding</label><select id="gsrc" class="sel"><option value="0.00008333333">Favorite treat, Common bee (1 in 12,000)</option><option value="0.000125">Favorite treat, Rare bee (1 in 8,000)</option><option value="0.0001">Favorite treat, Epic bee (1 in 10,000)</option><option value="0.00008333333">Favorite treat, Legendary bee (1 in 12,000)</option><option value="0.00004166667">Favorite treat, Mythic bee (1 in 24,000)</option><option value="0.01">Gingerbread Bear (1%)</option><option value="0.011">Aged Gingerbread Bear (1.1%)</option></select></div>
+<div class="card" id="p_cus" hidden><div class="seg"><button type="button" class="pass" data-u="in" aria-pressed="true">1 in</button><button type="button" class="pass" data-u="pc" aria-pressed="false">Percent</button></div><div class="sent"><span id="pre">1 in</span><input class="sel" id="cp" type="text" inputmode="decimal" placeholder="e.g. 10,000" aria-label="Chance"><span id="post"></span></div></div>
+<div class="card" id="stat" hidden><label>Only count these mutations</label><p class="hint">Leave all unselected to count any mutation.</p><div class="chips"><label class="chip" style="--c:#ff5a4d"><input type="checkbox" class="st" data-p="17.9"><span>%Attack</span></label><label class="chip" style="--c:#ff5a4d"><input type="checkbox" class="st" data-p="3.87"><span>+Attack</span></label><label class="chip" style="--c:#6fdc6a"><input type="checkbox" class="st" data-p="17.9"><span>%Convert Amount</span></label><label class="chip" style="--c:#6fdc6a"><input type="checkbox" class="st" data-p="8.55"><span>+Convert Amount</span></label><label class="chip" style="--c:#ffd23f"><input type="checkbox" class="st" data-p="17.9"><span>%Gather Amount</span></label><label class="chip" style="--c:#ffd23f"><input type="checkbox" class="st" data-p="8.55"><span>+Gather Amount</span></label><label class="chip" style="--c:#4fc3f7"><input type="checkbox" class="st" data-p="17.9"><span>%Energy</span></label><label class="chip" style="--c:#c58bff"><input type="checkbox" class="st" data-p="1.87"><span>%Bee Ability Rate</span></label><label class="chip" style="--c:#ff9f43"><input type="checkbox" class="st" data-p="1.87"><span>%Critical Chance</span></label><label class="chip" style="--c:#5ee6d0"><input type="checkbox" class="st" data-p="1.87"><span>+Movespeed</span></label><label class="chip" style="--c:#ff7ac8"><input type="checkbox" class="st" data-p="4.57"><span>%Instant Conversion</span></label></div></div>
+<div class="card"><label for="n" id="nl">How many Royal Jellies do you have?</label><input class="sel" type="text" inputmode="numeric" id="n"></div>
+<p class="msg" id="err" role="alert"></p><button type="button" class="primary" id="go">Calculate</button>
+</section>
+<section id="resultScreen" hidden><div id="out" tabindex="-1"></div><div class="actions"><button type="button" class="ghost" id="edit">Edit my data</button></div></section>
+<section class="info">
+<h2>Why 1 in 10,000 is not 100%</h2>
+<p>Every roll is independent, so the game never remembers your bad luck. The chance of missing once at 1 in 10,000 is 99.99%, and missing 10,000 times in a row is that figure multiplied by itself 10,000 times. That leaves a chance of getting it at least once of 1 − (1 − p)<sup>n</sup>, where p is the chance for one try and n is how many tries you have. With 10,000 tries at 1 in 10,000, that is 63.2%, not 100%.</p>
+<p>The calculator also shows how many tries you need for a 50%, 90% and 99% chance. The average number of tries is simply 1 divided by p, but you only reach that point about 63.2% of the time, so plan for more.</p>
+<h2>Royal Jelly odds</h2>
+<p>Royal Jelly picks a rarity first, then a bee. It does not favor better bees, so a Legendary gets the same odds as a Basic Bee. Gifted and mutated are rolled separately on top, with a 1 in 250 chance of gifted and a 1 in 5,000 chance of mutated (1 in 100 if the bee is radioactive). The calculator multiplies these together. Every bee within a rarity is equally likely, so one specific Mythic has 1/6 of the Mythic chance. If you pick several bees, their chances are added together, because you are rolling until you get any one of them.</p>
+<div class="wide"><table><tr><th>Rarity</th><th>Bees</th><th>Chance</th><th>Each bee</th><th>Each gifted bee</th></tr><tr><td>Rare</td><td>9</td><td>70%</td><td>1 in 13</td><td>1 in 3,214</td></tr><tr><td>Epic</td><td>11</td><td>27%</td><td>1 in 41</td><td>1 in 10,185</td></tr><tr><td>Legendary</td><td>8</td><td>3%</td><td>1 in 267</td><td>1 in 66,667</td></tr><tr><td>Mythic</td><td>6</td><td>0.004%</td><td>1 in 150,000</td><td>1 in 37,500,000</td></tr></table></div>
+<p>Example: you want a gifted Music Bee and have 9,857 jellies. One jelly gives a 1 in 66,667 chance, so your odds are 13.7%.</p>
+<h2>Mutations</h2>
+<p>A bitterberry gives a 1 in 1,000 chance of a random mutation, or 1 in 100 if the bee is radioactive. The mutation is then picked at random, and some stats are far rarer than others. With 100 bitterberries on a radioactive bee, you have a 63% chance of at least one mutation, but only 1.85% of getting a Bee Ability Rate mutation specifically.</p>
+<h2>Gifted bees from treats and bears</h2>
+<p>Feeding a bee its favorite treat gives a 1 in 8,000 chance of making it gifted for a Rare, 1 in 10,000 for an Epic, 1 in 12,000 for Common and Legendary, and 1 in 24,000 for a Mythic. A Gingerbread Bear gives 1% and an Aged Gingerbread Bear 1.1%. Star Treats and Star Jelly are guaranteed, so they do not need a calculator.</p>
+<p>Odds come from the community wiki and may change with updates. This is a probability tool, so a result of 90% still fails one time in ten. Also try the <a href="/bond-calculator/">Bond Calculator</a> and the <a href="/blue-hive-optimizer/">Blue Hive Optimizer</a>.</p>
+</section>
+</main>
+<footer class="site"><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p><p>Unofficial fan site. Not affiliated with Onett or Roblox.</p></footer>
+<script>const D=[['Rare', 0.69996, ['Bomber Bee', 'Brave Bee', 'Bumble Bee', 'Cool Bee', 'Hasty Bee', 'Looker Bee', 'Rad Bee', 'Rascal Bee', 'Stubborn Bee']], ['Epic', 0.27, ['Bubble Bee', 'Bucko Bee', 'Commander Bee', 'Demo Bee', 'Exhausted Bee', 'Fire Bee', 'Frosty Bee', 'Honey Bee', 'Rage Bee', 'Riley Bee', 'Shocked Bee']], ['Legendary', 0.03, ['Baby Bee', 'Carpenter Bee', 'Demon Bee', 'Diamond Bee', 'Lion Bee', 'Music Bee', 'Ninja Bee', 'Shy Bee']], ['Mythic', 4e-05, ['Buoyant Bee', 'Fuzzy Bee', 'Precise Bee', 'Spicy Bee', 'Tadpole Bee', 'Vector Bee']]],$=i=>document.getElementById(i),T={rj:['Royal Jellies','Choose the bees you want, then say whether they must be gifted or mutated.','e.g. 9,857'],mut:['items','Find your chance of getting a mutation, or a specific kind of mutation.','e.g. 100'],gift:['treats or bears','Find your chance of making a bee gifted by feeding it.','e.g. 500'],cus:['tries','Use any chance you know.','e.g. 10,000']};
+let m='rj',u='in';
+const O=D.map(([r,p,l])=>`<optgroup label="${r}"><option value="*${r}">Any ${r}</option>${l.map(x=>`<option>${x}</option>`).join('')}</optgroup>`).join('');
+const rm=()=>{const b=$('bees').children;for(const x of b)x.querySelector('button').hidden=b.length<2};
+function addBee(){const d=document.createElement('div');d.className='brow';d.innerHTML=`<select class="sel bee" aria-label="Bee">${O}</select><button type="button" class="ghost x" aria-label="Remove bee">✕</button>`;d.querySelector('button').onclick=()=>{d.remove();rm()};$('bees').append(d);rm()}
+const sel=()=>{$('radw').hidden=!$('mu').checked;$('stat').hidden=!(m==='mut'||(m==='rj'&&$('mu').checked))};
+function mode(k){m=k;for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',b.dataset.m===k);for(const x of['rj','mut','gift','cus'])$('p_'+x).hidden=x!==k;$('desc').textContent=T[k][1];$('nl').textContent='How many '+T[k][0]+' do you have?';$('n').placeholder=T[k][2];sel();$('err').textContent=''}
+function unit(k){u=k;for(const b of document.querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',b.dataset.u===k);$('pre').textContent=k==='in'?'1 in':'A';$('post').textContent=k==='in'?'':'% chance of success each time';$('cp').placeholder=k==='in'?'e.g. 10,000':'e.g. 0.5'}
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>mode(b.dataset.m);for(const b of document.querySelectorAll('[data-u]'))b.onclick=()=>unit(b.dataset.u);
+$('mu').onchange=sel;$('addbee').onclick=addBee;addBee();mode('rj');unit('in');
+const statP=()=>{const c=[...document.querySelectorAll('.st:checked')];return c.length?c.reduce((s,x)=>s+Number(x.dataset.p),0)/100:1};
+function pick(v,set){for(const[r,p,l]of D){if(v==='*'+r)l.forEach(x=>set.set(x,p/l.length));else if(l.includes(v))set.set(v,p/l.length)}}
+function getP(){if(m==='rj'){const s=new Map();for(const e of document.querySelectorAll('.bee'))pick(e.value,s);let p=[...s.values()].reduce((a,b)=>a+b,0);if($('gf').checked)p*=0.004;if($('mu').checked)p*=($('rad').checked?0.01:0.0002)*statP();return p}
+if(m==='mut')return Number($('src').value)*statP();if(m==='gift')return Number($('gsrc').value);const v=Number($('cp').value.replace(/,/g,''));return u==='in'?1/v:v/100}
+const fmt=x=>{if(x<1e6)return Math.round(x).toLocaleString('en-US');const s=['','K','M','B','T','Qd','Qn','Sx','Sp'];let i=0;while(x>=1000&&i<8){x/=1000;i++}return +x.toPrecision(3)+s[i]};
+const pc=x=>x<=0?'0%':x>0.9999995?'~100%':(x*100>=1?(x*100).toFixed(2):(x*100).toPrecision(3))+'%';
+$('go').onclick=()=>{const n=Number($('n').value.replace(/,/g,'')),p=getP();let e='';
+if(!Number.isInteger(n)||n<1||n>1e12)e='Enter how many you have, as a whole number.';else if(!(p>0&&p<=1))e=m==='cus'?'Enter a valid chance for the custom roll.':'That chance is not valid. Check your choices.';
+$('err').textContent=e;if(e)return;
+const L=p>=1?-Infinity:Math.log1p(-p),miss=Math.exp(n*L),t=q=>p>=1?1:Math.ceil(Math.log1p(-q)/L),k=(a,b,s)=>`<div class="tile"><div class="k">${a}</div><div class="v">${b}</div>${s?`<div class="k">${s}</div>`:''}</div>`;
+$('out').innerHTML='<div class="tiles">'+k('Chance of getting it',pc(1-miss),'at least once with '+n.toLocaleString('en-US'))+k('Chance of missing',pc(miss))+k('Each try','1 in '+fmt(1/p),pc(p))+'</div><h2>Tries needed</h2><div class="tiles">'+k('50% chance',fmt(t(.5)))+k('90% chance',fmt(t(.9)))+k('99% chance',fmt(t(.99)))+k('Average',fmt(1/p))+'</div>';
+$('inputScreen').hidden=true;$('resultScreen').hidden=false;scrollTo(0,0);$('out').focus();if(window.gtag)gtag('event','tool_complete',{tool_name:'odds_calculator_'+m})};
+$('edit').onclick=()=>{$('inputScreen').hidden=false;$('resultScreen').hidden=true};
+</script>
+</body>
+</html>
