@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bee Swarm Simulator Crafting Calculator – Materials</title><meta name="description" content="Free Bee Swarm Simulator crafting calculator: pick a shop item, enter the materials you own, and see what you still need to gather and blend."><link rel="canonical" href="https://bssoptimizer.github.io/crafting-calculator/"><link rel="icon" type="image/png" href="/logo.png"><meta property="og:site_name" content="BSS Optimizer"><meta property="og:type" content="website"><meta property="og:title" content="Bee Swarm Simulator Crafting Calculator – Materials"><meta property="og:description" content="Free Bee Swarm Simulator crafting calculator: pick a shop item, enter the materials you own, and see what you still need to gather and blend."><meta property="og:url" content="https://bssoptimizer.github.io/crafting-calculator/"><meta property="og:image" content="https://bssoptimizer.github.io/logo.png"><meta name="twitter:card" content="summary"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0EQ60MCZPB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0EQ60MCZPB");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927687341158144" crossorigin="anonymous"></script>
+<script src="/particles.js" defer></script>
+<style>
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.btn{font:inherit;font-weight:600;color:var(--text);text-align:left;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;cursor:pointer}
+.btn[aria-pressed=true]{background:color-mix(in srgb,var(--c) 22%,var(--panel));border-color:var(--c)}
+.box{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;padding:16px;margin-top:12px}
+.box h3{font-size:1rem;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row small{display:block;color:var(--muted)}.row b{text-align:right}
+.row input{width:8rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+.go{font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,#2d7dd6,#4a9eff);border:0;border-radius:8px;padding:12px 24px;margin-top:16px;cursor:pointer}
+</style></head><body><nav class="top"><a class="brand" href="/"><img src="/logo.png" alt="" width="24" height="24">BSS Optimizer</a></nav><main>
+<header class="hero"><div class="header-badge">🐝 Bee Swarm Simulator</div><h1>Crafting Calculator</h1><p>Pick an item and see what you still need to gather and blend.</p></header>
+<h2>Shop</h2><div class="grid" id="shops"></div>
+<div id="itemsBox" hidden><h2>Item</h2><div class="grid" id="items"></div></div>
+<div id="ownBox" hidden><h2>Materials you own</h2><div class="box" id="own"></div><button type="button" class="go" id="go">Calculate</button></div>
+<div id="out" aria-live="polite"></div>
+<section class="info"><h2>How to use it</h2><p>Choose a shop, then an item that costs materials. Enter any crafted materials you already have, such as Blue Extract or Glitter, and press Calculate. Empty boxes count as zero.</p>
+<h2>Reading the results</h2><p>Total cost is what the shop asks for. Still needed is that list after subtracting what you own. Blender steps shows each craft in the order to make it, so ingredients are ready before you need them. Base items to gather adds up everything the Blender cannot make.</p>
+<h2>How owned materials are counted</h2><p>Materials you own are used at every level. If you have spare Gumdrops, they reduce the Gumdrops needed for Glue and Moon Charms, not only those on the item’s price.</p>
+<h2>What is not included</h2><p>Items that cost only honey are left out. Honey prices are shown for reference. Quest and badge requirements are separate, so check the shop in game before spending materials.</p></section>
+</main><footer class="site"><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p><p>Unofficial fan site. Not affiliated with Onett or Roblox.</p></footer>
+<script src="data.js"></script></body></html>
