@@ -6,7 +6,7 @@ document.body.prepend(cv);
 const x=cv.getContext('2d'),R=new WeakMap(),SEL='.card,.tile,button,select,input,textarea',COL=['rgba(74,158,255,.4)','rgba(56,217,192,.34)'];
 let W,H,D,P=[],mx=-1e4,my=-1e4,raf=0,last=0,rs;
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;
- const n=Math.min(W<700?70:170,Math.round(W*H/9500));P=[];
+ const n=Math.min(W<700?140:340,Math.round(W*H/4750));P=[];
  for(let i=0;i<n;i++){const hx=Math.random()*W,hy=Math.random()*H;P.push({hx,hy,x:hx,y:hy,vx:0,vy:0,r:1+Math.random()*1.5,t:Math.random()*6.3,s:.3+Math.random()*.5,c:i%2})}}
 function move(e){const t=e.touches?e.touches[0]:e;if(t){mx=t.clientX;my=t.clientY}}
 function leave(){mx=my=-1e4}

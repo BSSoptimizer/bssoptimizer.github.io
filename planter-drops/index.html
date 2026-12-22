@@ -43,6 +43,17 @@ button{font:inherit;color:inherit}
 .fl{color:var(--muted);font-size:.9rem}
 .time{font-family:'Space Mono',monospace;font-size:13px;color:var(--accent)}
 .side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.plantbox{border:2px solid #a8f0a0;margin-bottom:18px}
+.plantbox .nm{color:#a8f0a0}
+.row{flex-wrap:wrap}
+.row>div:first-child{flex:1;min-width:0}
+.row.planted{border:2px solid #a8f0a0;box-shadow:0 0 12px rgba(168,240,160,.18)}
+.plant[aria-pressed=true]{color:#a8f0a0;border-color:#a8f0a0}
+.row.done.editing{opacity:1}
+.edit{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.edit p{flex-basis:100%;margin:0;color:var(--muted);font-size:.9rem}
+.edit label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted)}
+.edit input{width:76px;font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
 nav.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;max-width:760px;margin:0 auto;padding:14px 16px;border-bottom:1px solid var(--line);position:relative;z-index:1}
@@ -89,46 +100,47 @@ footer.site p{margin:4px 0}
   <div class="actions"><button type="button" class="ghost" id="back">Back to materials</button></div>
 </section>
 
-<section class="info"><h2>How it works</h2><p>Some planters give a guaranteed special drop when you harvest them fully grown in a certain field. That drop then goes on cooldown. Select the planters you own and the tool lists every drop you can collect, grouped by material. Mark one as collected and it shows a countdown until you can earn it again.</p><p>Some drops need a chain, where you harvest the same planter in each listed field in order. Your planters and timers are saved only in this browser, so clearing your browser data erases them.</p><h2>Getting more from your planters</h2><p>You can have 3 planters active at once, so choose fields that move you toward a drop you need. Check for short cooldowns first. Heat-Treated and Hydroponic Planters can give Loaded Dice daily, and a Red Clay Planter in Pine Tree Forest offers Swirled Wax every 7 days instead of 30.</p><h2>All special drops</h2><div class="wide"><table><tr><th>Planter</th><th>Drop</th><th>Fields, in order</th><th>Cooldown</th></tr><tr><td>Plastic Planter</td><td>1 Swirled Wax</td><td>Coconut Field</td><td>30 days</td></tr><tr><td>Plastic Planter</td><td>1 Caustic Wax</td><td>Rose Field</td><td>30 days</td></tr><tr><td>Candy Planter</td><td>10 Glue</td><td>Stump Field → Stump Field → Stump Field</td><td>7 days</td></tr><tr><td>Candy Planter</td><td>1 Swirled Wax</td><td>Cactus Field</td><td>30 days</td></tr><tr><td>Candy Planter</td><td>1 Caustic Wax</td><td>Mountain Top Field</td><td>30 days</td></tr><tr><td>Red Clay Planter</td><td>10 Stingers</td><td>Clover Field → Spider Field → Cactus Field</td><td>14 days</td></tr><tr><td>Red Clay Planter</td><td>1 Swirled Wax</td><td>Sunflower Field</td><td>30 days</td></tr><tr><td>Red Clay Planter</td><td>1 Caustic Wax</td><td>Clover Field</td><td>30 days</td></tr><tr><td>Red Clay Planter</td><td>1 Swirled Wax</td><td>Pine Tree Forest</td><td>7 days</td></tr><tr><td>Blue Clay Planter</td><td>1 Swirled Wax</td><td>Spider Field</td><td>30 days</td></tr><tr><td>Blue Clay Planter</td><td>1 Caustic Wax</td><td>Clover Field</td><td>30 days</td></tr><tr><td>Blue Clay Planter</td><td>10-15 Micro-Converters</td><td>Spider Field</td><td>None</td></tr><tr><td>Tacky Planter</td><td>1 Loaded Dice</td><td>Mountain Top Field</td><td>30 days</td></tr><tr><td>Tacky Planter</td><td>1 Swirled Wax</td><td>Pumpkin Patch</td><td>30 days</td></tr><tr><td>Tacky Planter</td><td>1 Caustic Wax</td><td>Bamboo Field</td><td>30 days</td></tr><tr><td>Pesticide Planter</td><td>100 Bitterberries</td><td>Strawberry Field</td><td>30 days</td></tr><tr><td>Pesticide Planter</td><td>25+ Neonberries</td><td>Stump Field → Mountain Top Field → Coconut Field</td><td>7 days</td></tr><tr><td>Pesticide Planter</td><td>1 Swirled Wax</td><td>Strawberry Field</td><td>30 days</td></tr><tr><td>Petal Planter</td><td>1 Swirled Wax</td><td>Strawberry Field</td><td>30 days</td></tr><tr><td>Petal Planter</td><td>1 Caustic Wax</td><td>Dandelion Field</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>100 Red Extract</td><td>Mushroom Field → Strawberry Field → Rose Field → Pepper Patch</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>100 Enzymes</td><td>Pineapple Patch → Pineapple Patch → Pineapple Patch</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>1 Loaded Dice</td><td>Mushroom Field</td><td>1 day</td></tr><tr><td>Heat-Treated Planter</td><td>1 Swirled Wax</td><td>Blue Flower Field</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>1 Caustic Wax</td><td>Coconut Field</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>10 Stingers</td><td>Cactus Field</td><td>None</td></tr><tr><td>Hydroponic Planter</td><td>100 Blue Extract</td><td>Blue Flower Field → Bamboo Field → Pine Tree Forest → Stump Field</td><td>30 days</td></tr><tr><td>Hydroponic Planter</td><td>100 Oil</td><td>Sunflower Field → Sunflower Field → Sunflower Field</td><td>30 days</td></tr><tr><td>Hydroponic Planter</td><td>1 Loaded Dice</td><td>Blue Flower Field</td><td>1 day</td></tr><tr><td>Hydroponic Planter</td><td>1 Swirled Wax</td><td>Mushroom Field</td><td>30 days</td></tr><tr><td>Hydroponic Planter</td><td>1 Caustic Wax</td><td>Coconut Field</td><td>30 days</td></tr><tr><td>The Planter Of Plenty</td><td>10 Super Smoothie</td><td>Bamboo Field</td><td>30 days</td></tr></table></div><h2>Good to know</h2><p>Drops and cooldowns come from the community wiki and player testing and may be incomplete or out of date. Drops with an unknown cooldown are left out. For help with the rest of your hive, try the <a href="/blue-hive-optimizer/">Blue Hive Optimizer</a>.</p></section>
+<section class="info"><h2>How it works</h2><p>Some planters give a guaranteed special drop when you harvest them fully grown in a certain field. That drop then goes on cooldown. Select the planters you own and the tool lists every drop you can collect, grouped by material. Tap Planted when you put a planter down; every ready drop from that planter in the same field is marked too, and all of them are listed under Planted. Mark one as collected and it shows a countdown until you can earn it again. If a countdown is off, tap Edit timer to fix it.</p><p>Some drops need a chain, where you harvest the same planter in each listed field in order. Your planters and timers are saved only in this browser, so clearing your browser data erases them.</p><h2>Getting more from your planters</h2><p>You can have 3 planters active at once, so choose fields that move you toward a drop you need. Check for short cooldowns first. Heat-Treated and Hydroponic Planters can give Loaded Dice daily, and a Red Clay Planter in Pine Tree Forest offers Swirled Wax every 7 days instead of 30.</p><h2>All special drops</h2><div class="wide"><table><tr><th>Planter</th><th>Drop</th><th>Fields, in order</th><th>Cooldown</th></tr><tr><td>Plastic Planter</td><td>1 Swirled Wax</td><td>Coconut Field</td><td>30 days</td></tr><tr><td>Plastic Planter</td><td>1 Caustic Wax</td><td>Rose Field</td><td>30 days</td></tr><tr><td>Candy Planter</td><td>10 Glue</td><td>Stump Field → Stump Field → Stump Field</td><td>7 days</td></tr><tr><td>Candy Planter</td><td>1 Swirled Wax</td><td>Cactus Field</td><td>30 days</td></tr><tr><td>Candy Planter</td><td>1 Caustic Wax</td><td>Mountain Top Field</td><td>30 days</td></tr><tr><td>Red Clay Planter</td><td>10 Stingers</td><td>Clover Field → Spider Field → Cactus Field</td><td>14 days</td></tr><tr><td>Red Clay Planter</td><td>1 Swirled Wax</td><td>Sunflower Field</td><td>30 days</td></tr><tr><td>Red Clay Planter</td><td>1 Caustic Wax</td><td>Clover Field</td><td>30 days</td></tr><tr><td>Red Clay Planter</td><td>1 Swirled Wax</td><td>Pine Tree Forest</td><td>7 days</td></tr><tr><td>Blue Clay Planter</td><td>1 Swirled Wax</td><td>Spider Field</td><td>30 days</td></tr><tr><td>Blue Clay Planter</td><td>1 Caustic Wax</td><td>Clover Field</td><td>30 days</td></tr><tr><td>Blue Clay Planter</td><td>10-15 Micro-Converters</td><td>Spider Field</td><td>None</td></tr><tr><td>Tacky Planter</td><td>1 Loaded Dice</td><td>Mountain Top Field</td><td>30 days</td></tr><tr><td>Tacky Planter</td><td>1 Swirled Wax</td><td>Pumpkin Patch</td><td>30 days</td></tr><tr><td>Tacky Planter</td><td>1 Caustic Wax</td><td>Bamboo Field</td><td>30 days</td></tr><tr><td>Pesticide Planter</td><td>100 Bitterberries</td><td>Strawberry Field</td><td>30 days</td></tr><tr><td>Pesticide Planter</td><td>25+ Neonberries</td><td>Stump Field → Mountain Top Field → Coconut Field</td><td>7 days</td></tr><tr><td>Pesticide Planter</td><td>1 Swirled Wax</td><td>Strawberry Field</td><td>30 days</td></tr><tr><td>Petal Planter</td><td>1 Swirled Wax</td><td>Strawberry Field</td><td>30 days</td></tr><tr><td>Petal Planter</td><td>1 Caustic Wax</td><td>Dandelion Field</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>100 Red Extract</td><td>Mushroom Field → Strawberry Field → Rose Field → Pepper Patch</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>100 Enzymes</td><td>Pineapple Patch → Pineapple Patch → Pineapple Patch</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>1 Loaded Dice</td><td>Mushroom Field</td><td>1 day</td></tr><tr><td>Heat-Treated Planter</td><td>1 Swirled Wax</td><td>Blue Flower Field</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>1 Caustic Wax</td><td>Coconut Field</td><td>30 days</td></tr><tr><td>Heat-Treated Planter</td><td>10 Stingers</td><td>Cactus Field</td><td>None</td></tr><tr><td>Hydroponic Planter</td><td>100 Blue Extract</td><td>Blue Flower Field → Bamboo Field → Pine Tree Forest → Stump Field</td><td>30 days</td></tr><tr><td>Hydroponic Planter</td><td>100 Oil</td><td>Sunflower Field → Sunflower Field → Sunflower Field</td><td>30 days</td></tr><tr><td>Hydroponic Planter</td><td>1 Loaded Dice</td><td>Blue Flower Field</td><td>1 day</td></tr><tr><td>Hydroponic Planter</td><td>1 Swirled Wax</td><td>Mushroom Field</td><td>30 days</td></tr><tr><td>Hydroponic Planter</td><td>1 Caustic Wax</td><td>Coconut Field</td><td>30 days</td></tr><tr><td>The Planter Of Plenty</td><td>10 Super Smoothie</td><td>Bamboo Field</td><td>30 days</td></tr></table></div><h2>Good to know</h2><p>Drops and cooldowns come from the community wiki and player testing and may be incomplete or out of date. Drops with an unknown cooldown are left out. For help with the rest of your hive, try the <a href="/blue-hive-optimizer/">Blue Hive Optimizer</a>.</p></section>
 </main>
 <footer class="site"><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p><p>Unofficial fan site. Not affiliated with Onett or Roblox.</p></footer>
 
 <script>
-// [planter, item, quantity, fields in order (use "xN" suffix for repeats), cooldown in days]
+// [PERMANENT id, planter, item, quantity, fields in order (use "xN" suffix for repeats), cooldown in days]
+// Saved timers are tied to the id. Never change or reuse one; give a new drop the next unused number.
 const DROPS = [
- ["Plastic Planter","Swirled Wax","1",["Coconut Field"],30],
- ["Plastic Planter","Caustic Wax","1",["Rose Field"],30],
- ["Candy Planter","Glue","10",["Stump Field","Stump Field","Stump Field"],7],
- ["Candy Planter","Swirled Wax","1",["Cactus Field"],30],
- ["Candy Planter","Caustic Wax","1",["Mountain Top Field"],30],
- ["Red Clay Planter","Stingers","10",["Clover Field","Spider Field","Cactus Field"],14],
- ["Red Clay Planter","Swirled Wax","1",["Sunflower Field"],30],
- ["Red Clay Planter","Caustic Wax","1",["Clover Field"],30],
- ["Red Clay Planter","Swirled Wax","1",["Pine Tree Forest"],7],
- ["Blue Clay Planter","Swirled Wax","1",["Spider Field"],30],
- ["Blue Clay Planter","Caustic Wax","1",["Clover Field"],30],
- ["Blue Clay Planter","Micro-Converters","10-15",["Spider Field"],0],
- ["Tacky Planter","Loaded Dice","1",["Mountain Top Field"],30],
- ["Tacky Planter","Swirled Wax","1",["Pumpkin Patch"],30],
- ["Tacky Planter","Caustic Wax","1",["Bamboo Field"],30],
- ["Pesticide Planter","Bitterberries","100",["Strawberry Field"],30],
- ["Pesticide Planter","Neonberries","25+",["Stump Field","Mountain Top Field","Coconut Field"],7],
- ["Pesticide Planter","Swirled Wax","1",["Strawberry Field"],30],
- ["Petal Planter","Swirled Wax","1",["Strawberry Field"],30],
- ["Petal Planter","Caustic Wax","1",["Dandelion Field"],30],
- ["Heat-Treated Planter","Red Extract","100",["Mushroom Field","Strawberry Field","Rose Field","Pepper Patch"],30],
- ["Heat-Treated Planter","Enzymes","100",["Pineapple Patch","Pineapple Patch","Pineapple Patch"],30],
- ["Heat-Treated Planter","Loaded Dice","1",["Mushroom Field"],1],
- ["Heat-Treated Planter","Swirled Wax","1",["Blue Flower Field"],30],
- ["Heat-Treated Planter","Caustic Wax","1",["Coconut Field"],30],
- ["Heat-Treated Planter","Stingers","10",["Cactus Field"],0],
- ["Hydroponic Planter","Blue Extract","100",["Blue Flower Field","Bamboo Field","Pine Tree Forest","Stump Field"],30],
- ["Hydroponic Planter","Oil","100",["Sunflower Field","Sunflower Field","Sunflower Field"],30],
- ["Hydroponic Planter","Loaded Dice","1",["Blue Flower Field"],1],
- ["Hydroponic Planter","Swirled Wax","1",["Mushroom Field"],30],
- ["Hydroponic Planter","Caustic Wax","1",["Coconut Field"],30],
- ["The Planter Of Plenty","Super Smoothie","10",["Bamboo Field"],30]
-].map((d,i)=>({id:"d"+i,planter:d[0],item:d[1],qty:d[2],fields:d[3],days:d[4]}));
+ ["d0","Plastic Planter","Swirled Wax","1",["Coconut Field"],30],
+ ["d1","Plastic Planter","Caustic Wax","1",["Rose Field"],30],
+ ["d2","Candy Planter","Glue","10",["Stump Field","Stump Field","Stump Field"],7],
+ ["d3","Candy Planter","Swirled Wax","1",["Cactus Field"],30],
+ ["d4","Candy Planter","Caustic Wax","1",["Mountain Top Field"],30],
+ ["d5","Red Clay Planter","Stingers","10",["Clover Field","Spider Field","Cactus Field"],14],
+ ["d6","Red Clay Planter","Swirled Wax","1",["Sunflower Field"],30],
+ ["d7","Red Clay Planter","Caustic Wax","1",["Clover Field"],30],
+ ["d8","Red Clay Planter","Swirled Wax","1",["Pine Tree Forest"],7],
+ ["d9","Blue Clay Planter","Swirled Wax","1",["Spider Field"],30],
+ ["d10","Blue Clay Planter","Caustic Wax","1",["Clover Field"],30],
+ ["d11","Blue Clay Planter","Micro-Converters","10-15",["Spider Field"],0],
+ ["d12","Tacky Planter","Loaded Dice","1",["Mountain Top Field"],30],
+ ["d13","Tacky Planter","Swirled Wax","1",["Pumpkin Patch"],30],
+ ["d14","Tacky Planter","Caustic Wax","1",["Bamboo Field"],30],
+ ["d15","Pesticide Planter","Bitterberries","100",["Strawberry Field"],30],
+ ["d16","Pesticide Planter","Neonberries","25+",["Stump Field","Mountain Top Field","Coconut Field"],7],
+ ["d17","Pesticide Planter","Swirled Wax","1",["Strawberry Field"],30],
+ ["d18","Petal Planter","Swirled Wax","1",["Strawberry Field"],30],
+ ["d19","Petal Planter","Caustic Wax","1",["Dandelion Field"],30],
+ ["d20","Heat-Treated Planter","Red Extract","100",["Mushroom Field","Strawberry Field","Rose Field","Pepper Patch"],30],
+ ["d21","Heat-Treated Planter","Enzymes","100",["Pineapple Patch","Pineapple Patch","Pineapple Patch"],30],
+ ["d22","Heat-Treated Planter","Loaded Dice","1",["Mushroom Field"],1],
+ ["d23","Heat-Treated Planter","Swirled Wax","1",["Blue Flower Field"],30],
+ ["d24","Heat-Treated Planter","Caustic Wax","1",["Coconut Field"],30],
+ ["d25","Heat-Treated Planter","Stingers","10",["Cactus Field"],0],
+ ["d26","Hydroponic Planter","Blue Extract","100",["Blue Flower Field","Bamboo Field","Pine Tree Forest","Stump Field"],30],
+ ["d27","Hydroponic Planter","Oil","100",["Sunflower Field","Sunflower Field","Sunflower Field"],30],
+ ["d28","Hydroponic Planter","Loaded Dice","1",["Blue Flower Field"],1],
+ ["d29","Hydroponic Planter","Swirled Wax","1",["Mushroom Field"],30],
+ ["d30","Hydroponic Planter","Caustic Wax","1",["Coconut Field"],30],
+ ["d31","The Planter Of Plenty","Super Smoothie","10",["Bamboo Field"],30]
+].map(d=>({id:d[0],planter:d[1],item:d[2],qty:d[3],fields:d[4],days:d[5]}));
 const PLANTERS = [...new Set(DROPS.map(d=>d.planter))];
 const KEY = "bssPlanterDrops";
 // In-game colors (edit freely)
@@ -138,8 +150,10 @@ const pc = n => '<span style="color:'+(PCOL[n]||"inherit")+'">'+esc(n)+'</span>'
 const ic = n => '<span style="color:'+(ICOL[n]||"inherit")+'">'+esc(n)+'</span>';
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let st = {owned:[],collected:{}}, cur = null;
+let st = {owned:[],collected:{},planted:{}}, cur = null, editing = null;
+const PLANTED = "__planted";
 try { const r = JSON.parse(localStorage.getItem(KEY)); if (r && Array.isArray(r.owned) && r.collected) st = r; } catch(e) {}
+if (!st.planted || typeof st.planted !== "object") st.planted = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
 const rng = d => { const m = d.qty.match(/^(\d+)(?:-(\d+))?\+?$/); return [+m[1], +(m[2]||m[1])]; };
 const sum = list => { let lo = 0, hi = 0; list.forEach(d => { const r = rng(d); lo += r[0]; hi += r[1]; });
@@ -147,6 +161,10 @@ const sum = list => { let lo = 0, hi = 0; list.forEach(d => { const r = rng(d); 
 const readyAt = d => st.collected[d.id] ? st.collected[d.id] + d.days*864e5 : 0;
 const isReady = d => readyAt(d) <= Date.now();
 const mine = () => DROPS.filter(d => st.owned.includes(d.planter));
+const isPlanted = d => !!st.planted[d.id] && isReady(d);
+// Drops earned by the same planting: same planter, same field(s), off cooldown
+const linked = d => DROPS.filter(x => x.planter === d.planter && x.fields.join() === d.fields.join() && isReady(x));
+const byId = id => DROPS.find(d => d.id === id);
 function fmt(ms){
   const s = Math.max(0, Math.ceil(ms/1000)), dd = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), x = s%60;
   return (dd ? dd+"d " : "") + String(h).padStart(2,"0")+"h "+String(m).padStart(2,"0")+"m "+String(x).padStart(2,"0")+"s";
@@ -156,9 +174,9 @@ function fieldText(d){
   for (let i=0;i<f.length;i++){ if (i && f[i]===f[i-1]) continue; const n = f.filter(x=>x===f[i]).length; out.push(f[i] + (n>1 ? " ×"+n : "")); }
   return out.join(" → ");
 }
-function view(v){
+function view(v, keep){
   ["vPlanters","vMats","vDetail"].forEach(id => $("#"+id).hidden = id !== v);
-  window.scrollTo(0,0);
+  if (!keep) window.scrollTo(0,0);
 }
 // Planters screen
 PLANTERS.forEach(p => {
@@ -181,24 +199,50 @@ function showMats(){
     const rd = g[k].filter(isReady), cd = g[k].filter(d=>!isReady(d));
     return '<button type="button" class="mat" data-i="'+esc(k)+'"><span class="nm">'+ic(k)+' - '+sum(g[k])+'</span><span class="rg"><span class="ok">'+sum(rd)+' ready</span> · '+sum(cd)+' on cooldown</span></button>';
   }).join("");
-  $("#mats").innerHTML = html || '<p class="muted">None of your planters have tracked special drops yet.</p>';
-  $("#mats").querySelectorAll(".mat").forEach(b => b.onclick = () => { cur = b.dataset.i; showDetail(); });
+  const np = mine().filter(isPlanted).length;
+  $("#mats").innerHTML = '<button type="button" class="mat plantbox" id="plantBox"><span class="nm">Planted</span><span class="rg">'+(np ? np+(np>1?' drops':' drop')+' waiting to be collected' : 'Nothing planted yet')+'</span></button>' + (html || '<p class="muted">None of your planters have tracked special drops yet.</p>');
+  $("#plantBox").onclick = () => { cur = PLANTED; editing = null; showDetail(); };
+  $("#mats").querySelectorAll(".mat[data-i]").forEach(b => b.onclick = () => { cur = b.dataset.i; editing = null; showDetail(); });
   cur = null; view("vMats");
 }
 // Detail screen
 function showDetail(){
-  const list = mine().filter(d => d.item === cur).sort((a,b) => (readyAt(a)-readyAt(b)) || a.planter.localeCompare(b.planter));
-  $("#dTitle").innerHTML = ic(cur) + " - " + sum(list) + " possible";
-  $("#dHint").textContent = "Harvest the planter fully grown in the field shown, then tap Collected to start its cooldown.";
+  const keep = !$("#vDetail").hidden;
+  const planted = cur === PLANTED;
+  const list = planted
+    ? mine().filter(isPlanted).sort((a,b) => a.planter.localeCompare(b.planter) || a.fields.join().localeCompare(b.fields.join()))
+    : mine().filter(d => d.item === cur).sort((a,b) => (readyAt(a)-readyAt(b)) || a.planter.localeCompare(b.planter));
+  if (planted) $("#dTitle").textContent = "Planted";
+  else $("#dTitle").innerHTML = ic(cur) + " - " + sum(list) + " possible";
+  $("#dHint").textContent = planted
+    ? "Tap Collected after you harvest. That starts the cooldown."
+    : "Tap Planted when you put a planter down, then Collected after you harvest it fully grown.";
   $("#rows").innerHTML = list.map(d => {
-    const done = !isReady(d);
-    return '<div class="row'+(done?' done':'')+'"><div><div class="nm">'+pc(d.planter)+'</div><div class="fl">'+esc(fieldText(d))+(d.fields.length>1?' (in order)':'')+'</div><div class="fl">'+esc(d.qty)+' '+ic(d.item)+' · '+(d.days ? d.days+'-day cooldown' : 'no cooldown')+'</div></div><div class="side">'+
-      (done ? '<span class="time" data-until="'+readyAt(d)+'"></span><button type="button" class="small" data-undo="'+d.id+'">Undo</button>'
-            : '<span class="ok">Ready</span>'+(d.days ? '<button type="button" class="small" data-got="'+d.id+'">Collected</button>' : ''))+'</div></div>';
-  }).join("");
-  $("#rows").querySelectorAll("[data-got]").forEach(b => b.onclick = () => { st.collected[b.dataset.got] = Date.now(); save(); showDetail(); });
-  $("#rows").querySelectorAll("[data-undo]").forEach(b => b.onclick = () => { delete st.collected[b.dataset.undo]; save(); showDetail(); });
-  tick(); view("vDetail");
+    const done = !isReady(d), on = isPlanted(d), ed = done && editing === d.id;
+    let side;
+    if (done) side = '<span class="time" data-until="'+readyAt(d)+'"></span><button type="button" class="small" data-edit="'+d.id+'">Edit timer</button><button type="button" class="small" data-undo="'+d.id+'">Undo</button>';
+    else side = '<span class="ok">'+(on?'Planted':'Ready')+'</span><button type="button" class="small plant" data-plant="'+d.id+'" aria-pressed="'+on+'">'+(on?'Unmark planted':'Planted')+'</button>'+(d.days || on ? '<button type="button" class="small" data-got="'+d.id+'">Collected</button>' : '');
+    return '<div class="row'+(done?' done':'')+(on?' planted':'')+(ed?' editing':'')+'"><div><div class="nm">'+pc(d.planter)+'</div><div class="fl">'+esc(fieldText(d))+(d.fields.length>1?' (in order)':'')+'</div><div class="fl">'+esc(d.qty)+' '+ic(d.item)+' · '+(d.days ? d.days+'-day cooldown' : 'no cooldown')+'</div></div><div class="side">'+side+'</div>'+(ed ? editor(d) : '')+'</div>';
+  }).join("") || '<p class="muted">Nothing planted. Open a material and tap Planted on a drop.</p>';
+  const on = (attr, fn) => $("#rows").querySelectorAll("["+attr+"]").forEach(b => b.onclick = () => { fn(b.getAttribute(attr)); save(); showDetail(); });
+  on("data-plant", id => { const d = byId(id), was = isPlanted(d); linked(d).forEach(x => { if (was) delete st.planted[x.id]; else st.planted[x.id] = Date.now(); }); });
+  on("data-got", id => { if (byId(id).days) st.collected[id] = Date.now(); delete st.planted[id]; });
+  on("data-undo", id => { delete st.collected[id]; editing = null; });
+  on("data-edit", id => { editing = editing === id ? null : id; });
+  on("data-cancel", () => { editing = null; });
+  on("data-save", id => {
+    const d = byId(id), v = n => Math.max(0, Math.floor(+$("#t_"+n).value || 0));
+    const left = Math.min(v("d")*864e5 + v("h")*36e5 + v("m")*6e4, d.days*864e5);
+    if (left) st.collected[id] = Date.now() - (d.days*864e5 - left); else delete st.collected[id];
+    editing = null;
+  });
+  tick(); view("vDetail", keep);
+}
+function editor(d){
+  const mins = Math.min(Math.ceil((readyAt(d) - Date.now())/6e4), d.days*1440);
+  const box = (n, label, max, val) => '<label>'+label+'<input type="number" inputmode="numeric" id="t_'+n+'" min="0" max="'+max+'" value="'+val+'"></label>';
+  return '<div class="edit"><p>Time left (up to '+d.days+(d.days>1?' days':' day')+')</p>'+box("d","Days",d.days,Math.floor(mins/1440))+box("h","Hours",23,Math.floor(mins%1440/60))+box("m","Minutes",59,mins%60)+
+    '<button type="button" class="small" data-save="'+d.id+'">Save timer</button><button type="button" class="small" data-cancel="1">Cancel</button></div>';
 }
 function tick(){
   let expired = false;
@@ -206,7 +250,7 @@ function tick(){
     const left = +e.dataset.until - Date.now();
     if (left <= 0) expired = true; else e.textContent = fmt(left);
   });
-  if (expired && cur && !$("#vDetail").hidden) showDetail();
+  if (expired && cur && !editing && !$("#vDetail").hidden) showDetail();
 }
 setInterval(tick, 1000);
 $("#toMats").onclick = () => { if(window.gtag) gtag("event","tool_complete",{tool_name:"planter_drops"}); showMats(); };
