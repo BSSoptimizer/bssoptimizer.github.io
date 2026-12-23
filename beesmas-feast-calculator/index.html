@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bee Swarm Simulator Beesmas Feast Calculator</title><meta name="description" content="Free Bee Swarm Simulator Beesmas Feast calculator: enter your Polar Power to see the bond, treats, fruit and bitterberries you get."><link rel="canonical" href="https://bssoptimizer.github.io/beesmas-feast-calculator/"><link rel="icon" type="image/png" href="/logo.png"><meta property="og:site_name" content="BSS Optimizer"><meta property="og:type" content="website"><meta property="og:title" content="Bee Swarm Simulator Beesmas Feast Calculator"><meta property="og:description" content="Free Bee Swarm Simulator Beesmas Feast calculator: enter your Polar Power to see the bond, treats, fruit and bitterberries you get."><meta property="og:url" content="https://bssoptimizer.github.io/beesmas-feast-calculator/"><meta property="og:image" content="https://bssoptimizer.github.io/logo.png"><meta name="twitter:card" content="summary"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0EQ60MCZPB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0EQ60MCZPB");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927687341158144" crossorigin="anonymous"></script>
+<script src="/particles.js" defer></script>
+<style>
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit}
+.go{font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,#2d7dd6,#4a9eff);border:0;border-radius:8px;padding:12px 24px;margin-top:14px;cursor:pointer}
+#err{color:#ff4d6d;margin:8px 0 0}#err:empty{display:none}
+.tiles{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:16px}.tiles[hidden]{display:none}
+.tiles b{display:block;font-size:2rem;overflow-wrap:anywhere}.tiles small{display:block;color:var(--muted)}
+</style></head><body><nav class="top"><a class="brand" href="/"><img src="/logo.png" alt="" width="24" height="24">BSS Optimizer</a></nav><main>
+<header class="hero"><div class="header-badge">🐝 Bee Swarm Simulator</div><h1>Beesmas Feast Calculator</h1><p>Enter your Polar Power to see your feast rewards.</p></header>
+<form class="box" id="f" novalidate><label for="pp">Polar Power</label><input id="pp" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="e.g. 25"><button type="submit" class="go">Calculate</button><p id="err" role="alert"></p></form>
+<div class="tiles" id="out" aria-live="polite" hidden>
+<div class="box">Bond per bee<b id="bond"></b></div>
+<div class="box">Treats (total)<b id="treats"></b></div>
+<div class="box">Bitterberries (total)<b id="bitter"></b></div>
+<div class="box">Fruit<b id="fruit"></b><small>Strawberries, Pineapples, Blueberries or Sunflower Seeds (one of these)</small></div>
+</div>
+<section class="info"><h2>How it works</h2><p>Your Beesmas Feast rewards grow with your Polar Power. Bond is given to each bee, while treats and bitterberries are totals. For the last reward you get one of the four items listed, not all four.</p>
+<p>Bond and treats grow fastest as Polar Power rises. Fruit grows more slowly, and bitterberries slowest of all.</p>
+<h2>Worked example</h2><p>With 25 Polar Power you get 220 bond per bee, 150 treats, 14 bitterberries and 38 of one fruit or Sunflower Seeds.</p></section>
+</main><footer class="site"><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p><p>Unofficial fan site. Not affiliated with Onett or Roblox.</p></footer>
+<script>
+const $=i=>document.getElementById(i);
+function feast(p){const a=p*Math.sqrt(p),half=x=>Math.floor(x+0.5);
+return{bond:100+Math.floor(a/10)*10,treats:2*half((25+half(a))/2),bitter:2*half((10+half(p**0.4))/2),fruit:2*half(15+half(p**0.6)/2)}}
+$('f').onsubmit=e=>{e.preventDefault();const v=$('pp').value,p=Number(v),ok=v!==''&&Number.isInteger(p)&&p>=0&&p<=1000000;
+$('err').textContent=ok?'':'Enter a whole number from 0 to 1,000,000.';$('out').hidden=!ok;if(!ok)return;
+for(const[k,n]of Object.entries(feast(p)))$(k).textContent=n.toLocaleString('en-US');
+if(window.gtag)gtag('event','tool_complete',{tool_name:'beesmas_feast_calculator'})};
+$('pp').oninput=()=>{$('out').hidden=true;$('err').textContent=''};
+</script></body></html>
