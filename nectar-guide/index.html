@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bee Swarm Simulator Nectar Guide: Fields &amp; Planters</title>
+<meta name="description" content="Which fields give each nectar, and every planter’s grow time, nectar bonus and faster-growth fields."><link rel="canonical" href="https://bssoptimizer.github.io/nectar-guide/"><link rel="icon" type="image/png" href="/logo.png"><meta property="og:title" content="Bee Swarm Simulator Nectar Guide: Fields &amp; Planters"><meta property="og:description" content="Which fields give each nectar, and every planter’s grow time, nectar bonus and faster-growth fields."><meta property="og:type" content="website"><meta property="og:url" content="https://bssoptimizer.github.io/nectar-guide/"><meta property="og:site_name" content="BSS Optimizer"><meta property="og:image" content="https://bssoptimizer.github.io/logo.png"><meta name="twitter:card" content="summary"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0EQ60MCZPB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0EQ60MCZPB");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927687341158144"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/style.css">
+<style>
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(74,158,255,.06),transparent 60%);pointer-events:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px;position:relative;z-index:1}
+.hero{padding-bottom:8px}
+.jump{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.jump a,.box,.nec,.pl{background:var(--bg-card);border:1px solid var(--border-bright);border-radius:14px}
+.jump a{padding:6px 14px;text-decoration:none;font-size:14px}
+.box{padding:18px;margin-top:14px}.box p:last-child{margin:0}
+h2{margin-top:36px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.nec{font:inherit;color:inherit;text-align:left;padding:16px;cursor:pointer;border-top:4px solid var(--c)}
+.nec[aria-pressed=true]{border-color:var(--c);background:var(--bg-card2)}
+.nec strong{color:var(--c);font-size:19px;display:block}.nec small span{display:block}.nec small{color:var(--text-muted);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips i{font-style:normal;font-size:13px;padding:2px 10px;border-radius:20px;border:1px solid var(--c,var(--border-bright));color:var(--c,var(--text-primary))}
+.pl{padding:16px}.pl header{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.pl h3{font-size:17px}.pl header b{white-space:nowrap;color:var(--accent-teal)}
+dt{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted)}dd{margin-bottom:8px;font-size:14px}
+.pl p{margin:0;font-size:14px;color:var(--text-muted)}
+a.tracker{font-weight:700;background:linear-gradient(135deg,#e8edf8,#4a9eff,#38d9c0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-decoration:underline;text-decoration-color:#4a9eff}
+.pl.dim{opacity:.3}
+.edit .write{outline:2px dashed #ffd76a;outline-offset:3px}
+.edit .write::before{content:"✏️ " attr(data-n) "  ";color:#ffd76a;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/"><img src="/logo.png" alt="" width="24" height="24">BSS Optimizer</a></nav>
+<div class="wrap">
+<div class="hero"><span class="header-badge">🐝 Guide</span><h1>Nectar Guide</h1>
+<!-- ✏️ WRITING 1: change only the words on the next line -->
+<p class="write " data-n="1">Where each nectar comes from, and which planter to put there.</p>
+</div>
+<div class="jump"><a href="#basics">Basics</a><a href="#fields">Field chart</a><a href="#planters">Planters</a><a href="#priority">Priorities</a><a href="#routine">Tips</a></div>
+<h2 id="basics">How nectar works</h2><div class="box">
+<!-- ✏️ WRITING 2: change only the words on the next line -->
+<p class="write " data-n="2">Nectar is a timed buff you get from planters. The <b>field</b> you plant in decides which nectar you get, and the <b>planter</b> decides how much. Each nectar stacks up to 24 hours, and the buff is stronger the more time you have.</p>
+
+<!-- ✏️ WRITING 3: change only the words on the next line -->
+<p class="write" data-n="3">Nectar makes a huge difference to your honey-making. Maxed nectars are necessary for boosts and will greatly improve your hourly rate while macroing, so set up auto-planters to keep them as high as possible.</p>
+</div>
+<h2 id="fields">Which field gives which nectar</h2>
+<!-- ✏️ WRITING 4: change only the words on the next line -->
+<p class="write " data-n="4">Tap a nectar to highlight the planters that boost it.</p>
+<div class="grid"><button type="button" class="nec" style="--c:#6fb6ff" data-k="Comforting" aria-pressed="false"><strong>Comforting</strong><span class="chips"><i>Dandelion</i><i>Bamboo</i><i>Pine Tree Forest</i></span><small><span>x1.1–x1.5 blue pollen</span><span>x1.1–x2 convert rate at hive</span><span>x1.2–x2 colorless bee convert rate</span><span>x1.01–x1.05 honey per pollen</span></small></button><button type="button" class="nec" style="--c:#c79bff" data-k="Motivating" aria-pressed="false"><strong>Motivating</strong><span class="chips"><i>Mushroom</i><i>Spider</i><i>Stump</i><i>Rose</i></span><small><span>x1.1–x1.5 blue pollen</span><span>x1.1–x1.5 convert rate</span><span>+1–5% bee ability rate</span><span>x1.01–x1.05 honey per pollen</span></small></button><button type="button" class="nec" style="--c:#ffd76a" data-k="Satisfying" aria-pressed="false"><strong>Satisfying</strong><span class="chips"><i>Sunflower</i><i>Pineapple Patch</i><i>Pumpkin Patch</i></span><small><span>x1.2–x2 white pollen</span><span>x1.2–x2 red bee convert rate</span><span>x1.05–x1.5 honey at hive</span><span>x1.01–x1.05 honey per pollen</span></small></button><button type="button" class="nec" style="--c:#7be3a1" data-k="Refreshing" aria-pressed="false"><strong>Refreshing</strong><span class="chips"><i>Blue Flower</i><i>Strawberry</i><i>Coconut</i></span><small><span>x1.1–x1.5 red pollen</span><span>x1.2–x2 blue bee convert rate</span><span>+5–20% unique instant conversion</span><span>x1.01–x1.05 honey per pollen</span></small></button><button type="button" class="nec" style="--c:#ff7b7b" data-k="Invigorating" aria-pressed="false"><strong>Invigorating</strong><span class="chips"><i>Clover</i><i>Cactus</i><i>Mountain Top</i><i>Pepper Patch</i></span><small><span>x1.1–x1.5 red pollen</span><span>x1.1–x1.5 convert rate</span><span>x1.02–x1.10 bee attack</span><span>x1.01–x1.05 honey per pollen</span></small></button></div>
+<p style="margin-top:10px;font-size:14px;color:var(--text-muted)">Ranges grow with the time stacked, up to 24 hours.</p>
+<h2 id="planters">Planters</h2><div class="grid"><article class="pl" data-n=""><header><h3 style="color:#ffe14d">Plastic Planter</h3><b>~2 h</b></header><div class="chips"><i>No nectar bonus</i></div><dl><dt>Grows faster</dt><dd>No special field</dd></dl>
+<!-- ✏️ WRITING 5: change only the words on the next line -->
+<p class="write " data-n="5">Cheap starter. Useful mainly for wax and drops.</p>
+</article>
+<article class="pl" data-n="Motivating"><header><h3 style="color:#e08ae0">Candy Planter</h3><b>~4 h</b></header><div class="chips"><i style="--c:#c79bff">Motivating +20%</i></div><dl><dt>Grows faster</dt><dd>+25% in Strawberry, Pineapple, Coconut</dd></dl>
+<!-- ✏️ WRITING 6: change only the words on the next line -->
+<p class="write " data-n="6">A quick option for Motivating.</p>
+</article>
+<article class="pl" data-n="Invigorating Satisfying"><header><h3 style="color:#e0664f">Red Clay Planter</h3><b>~6 h</b></header><div class="chips"><i style="--c:#ff7b7b">Invigorating +20%</i><i style="--c:#ffd76a">Satisfying +20%</i></div><dl><dt>Grows faster</dt><dd>+25% in red-flower fields</dd></dl>
+<!-- ✏️ WRITING 7: change only the words on the next line -->
+<p class="write " data-n="7">Covers two nectars depending on the field.</p>
+</article>
+<article class="pl" data-n="Refreshing Comforting"><header><h3 style="color:#5fa8ff">Blue Clay Planter</h3><b>~6 h</b></header><div class="chips"><i style="--c:#7be3a1">Refreshing +20%</i><i style="--c:#6fb6ff">Comforting +20%</i></div><dl><dt>Grows faster</dt><dd>+25% in blue-flower fields</dd></dl>
+<!-- ✏️ WRITING 8: change only the words on the next line -->
+<p class="write " data-n="8">The blue counterpart to Red Clay.</p>
+</article>
+<article class="pl" data-n="Satisfying Comforting"><header><h3 style="color:#ffd166">Tacky Planter</h3><b>~8 h</b></header><div class="chips"><i style="--c:#ffd76a">Satisfying +25%</i><i style="--c:#6fb6ff">Comforting +25%</i></div><dl><dt>Grows faster</dt><dd>+25% in the Starter Zone</dd></dl>
+<!-- ✏️ WRITING 9: change only the words on the next line -->
+<p class="write " data-n="9">A step up for Satisfying and Comforting.</p>
+</article>
+<article class="pl" data-n="Satisfying Motivating"><header><h3 style="color:#7ddc6e">Pesticide Planter</h3><b>~10 h</b></header><div class="chips"><i style="--c:#ffd76a">Satisfying +30%</i><i style="--c:#c79bff">Motivating +30%</i></div><dl><dt>Grows faster</dt><dd>+30% in the 5 Bee Zone</dd></dl>
+<!-- ✏️ WRITING 10: change only the words on the next line -->
+<p class="write " data-n="10">Grows in about 7 hours in its zone.</p>
+</article>
+<article class="pl" data-n="Invigorating Motivating"><header><h3 style="color:#ff8a3d">Heat-Treated Planter</h3><b>12 h</b></header><div class="chips"><i style="--c:#ff7b7b">Invigorating +40%</i><i style="--c:#c79bff">Motivating +40%</i></div><dl><dt>Grows faster</dt><dd>Up to +50% in red-flower fields</dd></dl>
+<!-- ✏️ WRITING 11: change only the words on the next line -->
+<p class="write " data-n="11">Strong for Invigorating and Motivating.</p>
+</article>
+<article class="pl" data-n="Refreshing Comforting"><header><h3 style="color:#38c8ff">Hydroponic Planter</h3><b>12 h</b></header><div class="chips"><i style="--c:#7be3a1">Refreshing +40%</i><i style="--c:#6fb6ff">Comforting +40%</i></div><dl><dt>Grows faster</dt><dd>Up to +50% in blue-flower fields</dd></dl>
+<!-- ✏️ WRITING 12: change only the words on the next line -->
+<p class="write " data-n="12">Strong for Refreshing and Comforting.</p>
+</article>
+<article class="pl" data-n="Comforting Satisfying"><header><h3 style="color:#f2f4f8">Petal Planter</h3><b>~14 h</b></header><div class="chips"><i style="--c:#6fb6ff">Comforting +50%</i><i style="--c:#ffd76a">Satisfying +50%</i></div><dl><dt>Grows faster</dt><dd>+50% in white-flower fields</dd></dl>
+<!-- ✏️ WRITING 13: change only the words on the next line -->
+<p class="write " data-n="13">Long grow time, big bonus.</p>
+</article>
+<article class="pl" data-n="Comforting Motivating Satisfying Refreshing Invigorating"><header><h3 style="color:#f2d35a">The Planter Of Plenty</h3><b>16 h</b></header><div class="chips"><i style="--c:#6fb6ff">Comforting +50%</i><i style="--c:#c79bff">Motivating +50%</i><i style="--c:#ffd76a">Satisfying +50%</i><i style="--c:#7be3a1">Refreshing +50%</i><i style="--c:#ff7b7b">Invigorating +50%</i></div><dl><dt>Grows faster</dt><dd>+50% in Pepper, Stump, Coconut, Mountain Top</dd></dl>
+<!-- ✏️ WRITING 14: change only the words on the next line -->
+<p class="write " data-n="14">Boosts every nectar, so place it for whichever you need.</p>
+</article>
+</div>
+<h2>One-use planters</h2><div class="box">
+<!-- ✏️ WRITING 15: change only the words on the next line -->
+<p class="write " data-n="15">Paper (~1 h) gives 0.75× nectar, Ticket (~2 h) and Sticker (~3 h) give 2×, and Festive (~4 h) gives 3×. The multiplier applies to every nectar type.</p>
+</div>
+<h2 id="priority">Which nectars to prioritize</h2>
+<div class="box"><h3>Blue Hive</h3><div class="chips" style="align-items:center"><i style="--c:#6fb6ff">Comforting</i> › <i style="--c:#c79bff">Motivating</i> › <i style="--c:#ffd76a">Satisfying</i> › <i style="--c:#7be3a1">Refreshing</i> › <i style="--c:#ff7b7b">Invigorating</i></div></div>
+<div class="box"><h3>Red and White Hive</h3>
+<!-- ✏️ WRITING 16: change only the words on the next line -->
+<p class="write" data-n="16">Max all 5 nectars for boosting.</p>
+</div>
+<h2 id="routine">Nectar tips</h2><div class="box">
+<!-- ✏️ WRITING 17: change only the words on the next line -->
+<p class="write " data-n="17">You can have three planters down at once, each in a different field. Pick the nectars that are running lowest, then use the planter with the best bonus for that field.</p>
+
+<!-- ✏️ WRITING 18: change only the words on the next line -->
+<p class="write" data-n="18">Get the most out of each planter by using both its nectar bonus and its growth bonus. For example, a Pesticide Planter in the Spider Field grows 30% faster and gives 30% more Motivating nectar, while a Tacky Planter in the Dandelion Field grows 25% faster and gives 25% more Comforting nectar.</p>
+
+<!-- ✏️ WRITING 19: change only the words on the next line -->
+<p class="write" data-n="19">Can’t macro often? Get and redeem an Offline Voucher. It keeps your planters growing for up to 24 hours after you log off, so you can place 3 planters before bed and wake up to fully grown planters and high nectars the next day.</p>
+</div>
+<p style="margin-top:20px">Tracking wax and drop cooldowns too? Use the <a class="tracker" href="/planter-drops/">Planter Drops Tracker</a>.</p>
+<p style="color:var(--text-muted);font-size:13px">Numbers are from community wiki data and can change with game updates.</p>
+</div>
+<footer class="site"><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p><p>Unofficial fan site. Not affiliated with Onett or Roblox.</p></footer>
+<script>
+if(location.search==='?edit')document.body.classList.add('edit');
+const btn=document.querySelectorAll('.nec');
+btn.forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';btn.forEach(x=>x.setAttribute('aria-pressed',on&&x===b));document.querySelectorAll('.pl').forEach(p=>p.classList.toggle('dim',on&&!p.dataset.n.split(' ').includes(b.dataset.k)))});
+</script>
+<script src="/particles.js" defer></script>
+</body>
+</html>
